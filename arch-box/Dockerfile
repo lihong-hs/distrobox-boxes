@@ -22,19 +22,19 @@ RUN git clone https://aur.archlinux.org/yay.git && \
     makepkg -s --noconfirm
 
 # Build oh-my-posh-bin
-RUN git clone https://aur.archlinux.org/oh-my-posh-bin.git && \
-    cd oh-my-posh-bin && \
-    makepkg -s --noconfirm
+# RUN git clone https://aur.archlinux.org/oh-my-posh-bin.git && \
+#     cd oh-my-posh-bin && \
+#     makepkg -s --noconfirm
 
 FROM quay.io/archlinux/archlinux:latest
 
 # Copy both built packages
 COPY --from=builder /home/builder/yay/*.pkg.tar.zst /tmp/
-COPY --from=builder /home/builder/oh-my-posh-bin/*.pkg.tar.zst /tmp/
+# COPY --from=builder /home/builder/oh-my-posh-bin/*.pkg.tar.zst /tmp/
 
 # Install all packages
 RUN pacman -Syu --noconfirm && \
-    pacman -S --noconfirm git nano zsh fzf zoxide fastfetch base-devel && \
+    pacman -S --noconfirm git nano zsh fzf zoxide file yazi superfile fastfetch base-devel && \
     pacman -U --noconfirm /tmp/*.pkg.tar.zst && \
     # Clean up
     rm -rf /tmp/*.pkg.tar.zst && \
